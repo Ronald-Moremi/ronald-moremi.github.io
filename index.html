@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ronald Lesego Moremi - Software Developer, Data Analyst and Systems Analyst.">
+    <title>Ronald Lesego Moremi | Professional Portfolio</title>
+
+    <style>
+        :root {
+            --background: #0b1120;
+            --surface: #111c30;
+            --text: #f1f5f9;
+            --muted: #a7b3c5;
+            --accent: #38bdf8;
+            --border: #263449;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(11, 17, 32, 0.95);
+            z-index: 10;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .logo span,
+        .accent {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 4.8rem);
+            line-height: 1.12;
+            margin: 20px 0;
+            max-width: 850px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 680px;
+            font-size: 1.1rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .button.primary {
+            background: var(--accent);
+            color: #07111f;
+        }
+
+        section {
+            padding: 75px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-intro {
+            color: var(--muted);
+            max-width: 720px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .tag {
+            background: #1b2c43;
+            color: #b9e8fa;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        footer {
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="#" class="logo">RONALD<span>.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero container">
+        <div class="eyebrow">Software Development · Data Analytics · Systems Analysis</div>
+
+        <h1>
+            Building technology around
+            <span class="accent">real business problems.</span>
+        </h1>
+
+        <p>
+            I am Ronald Lesego Moremi, an emerging software developer and data
+            analyst interested in developing practical business systems,
+            understanding operational processes and turning data into useful
+            insights.
+        </p>
+
+        <div class="actions">
+            <a class="button primary" href="#projects">Explore my work</a>
+            <a class="button" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About me</h2>
+            <p class="section-intro">
+                My interests sit at the intersection of software engineering,
+                data and business operations. I enjoy understanding how
+                organisations work and exploring how technology can improve
+                their processes.
+            </p>
+
+            <div class="card">
+                <p>
+                    I have worked on desktop applications, database-driven
+                    projects, reporting and business technology initiatives.
+                    I am continuing to strengthen my engineering foundations
+                    through practical projects and professional experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical capabilities</h2>
+            <p class="section-intro">
+                Technologies and areas I have worked with or am actively
+                developing.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Software Development</h3>
+                    <p>Application development, programming fundamentals and database-driven systems.</p>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C#</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Data Analytics</h3>
+                    <p>Data preparation, reporting, querying and business intelligence.</p>
+                    <div class="tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Excel</span>
+                        <span class="tag">Data Analysis</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Databases</h3>
+                    <p>Relational database concepts and data management.</p>
+                    <div class="tags">
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">JavaDB</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Systems Analysis</h3>
+                    <p>Understanding requirements, business processes and operational technology needs.</p>
+                    <div class="tags">
+                        <span class="tag">Requirements Analysis</span>
+                        <span class="tag">Process Analysis</span>
+                        <span class="tag">Systems Thinking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Selected projects</h2>
+            <p class="section-intro">
+                A selection of academic and personal projects demonstrating
+                my development journey.
+            </p>
+
+            <div class="grid">
+                <article class="card">
+                    <h3>Employee Management System</h3>
+                    <p>
+                        A Java Swing desktop application focused on employee
+                        records, department management and payroll-related
+                        functionality.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Swing</span>
+                        <span class="tag">SQL / JavaDB</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">View GitHub profile →</a>
+                </article>
+
+                <article class="card">
+                    <h3>Civic Platform</h3>
+                    <p>
+                        A Java desktop application exploring banking,
+                        document services and job-tracking modules.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Swing</span>
+                        <span class="tag">OOP</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Ronald-Moremi/NetBeansProjects-CivicPlatform" target="_blank" rel="noopener noreferrer">View repository →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience & education</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Professional Experience</h3>
+                    <p><strong>Khabokedi Waste Management</strong></p>
+                    <p>IT experience involving business systems, operational processes, stakeholder requirements and technology initiatives.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Education</h3>
+                    <p><strong>Belgium Campus iTversity</strong></p>
+                    <p>Diploma in Information Technology — Software Development and Data Analysis. Academic modules completed; awaiting graduation.</p>
+                    <br>
+                    <p><strong>FNB App Academy — 2024</strong></p>
+                    <p>Full-stack development certificate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's connect</h2>
+            <div class="contact-card">
+                <p>
+                    I welcome opportunities, professional conversations,
+                    collaboration and feedback on my work.
+                </p>
+
+                <div class="actions">
+                    <a class="button primary" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="button" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Ronald Lesego Moremi. Built with HTML, CSS and JavaScript.
+    </div>
+</footer>
+
+</body>
+</html>
