@@ -191,6 +191,47 @@
             font-weight: bold;
         }
 
+        
+/* Project lifecycle status labels */
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border: 1px solid transparent;
+}
+
+.project-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-completed {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.10);
+    border-color: rgba(74, 222, 128, 0.25);
+}
+
+.status-progress {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.10);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+.status-planning {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.10);
+    border-color: rgba(251, 191, 36, 0.25);
+}
+
+
         .contact-card {
             background: var(--surface);
             border: 1px solid var(--border);
