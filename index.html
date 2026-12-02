@@ -1,21 +1,42 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ronald Lesego Moremi - Software Developer, Data Analyst and Systems Analyst.">
-    <title>Ronald Lesego Moremi | Professional Portfolio</title>
+
+    <meta name="description"
+        content="Ronald Lesego Moremi - Software Developer, Systems Analyst and Data Analyst. Explore software projects, systems design and data analytics work.">
+
+    <meta name="author" content="Ronald Lesego Moremi">
+
+    <title>Ronald Lesego Moremi | Software Developer Portfolio</title>
 
     <style>
+
+        /* =========================================
+           1. GLOBAL DESIGN VARIABLES
+        ========================================= */
+
         :root {
             --background: #0b1120;
             --surface: #111c30;
+            --surface-light: #17263d;
             --text: #f1f5f9;
             --muted: #a7b3c5;
             --accent: #38bdf8;
             --border: #263449;
+
+            --success: #4ade80;
+            --info: #38bdf8;
+            --warning: #fbbf24;
         }
+
+
+        /* =========================================
+           2. GENERAL PAGE STYLING
+        ========================================= */
 
         * {
             margin: 0;
@@ -44,12 +65,17 @@
             margin: auto;
         }
 
+
+        /* =========================================
+           3. NAVIGATION
+        ========================================= */
+
         header {
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
-            background: rgba(11, 17, 32, 0.95);
-            z-index: 10;
+            background: rgba(11, 17, 32, 0.97);
+            z-index: 100;
         }
 
         nav {
@@ -61,7 +87,7 @@
         }
 
         .logo {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: bold;
         }
 
@@ -81,6 +107,11 @@
         .nav-links a:hover {
             color: var(--accent);
         }
+
+
+        /* =========================================
+           4. HERO SECTION
+        ========================================= */
 
         .hero {
             min-height: 570px;
@@ -125,6 +156,12 @@
             border-radius: 6px;
             color: var(--accent);
             font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            background: var(--accent);
+            color: #07111f;
         }
 
         .button.primary {
@@ -132,9 +169,15 @@
             color: #07111f;
         }
 
+
+        /* =========================================
+           5. GENERAL SECTIONS
+        ========================================= */
+
         section {
             padding: 75px 0;
             border-top: 1px solid var(--border);
+            scroll-margin-top: 80px;
         }
 
         .section-title {
@@ -148,9 +191,14 @@
             margin-bottom: 30px;
         }
 
+
+        /* =========================================
+           6. GRID AND PROJECT CARDS
+        ========================================= */
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -159,14 +207,33 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 25px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
         }
 
         .card h3 {
+            font-size: 1.25rem;
             margin-bottom: 10px;
         }
 
         .card p {
             color: var(--muted);
+        }
+
+        .card-subtitle {
+            color: var(--accent) !important;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .project-meta {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 15px;
         }
 
         .tags {
@@ -191,46 +258,92 @@
             font-weight: bold;
         }
 
-        
-/* Project lifecycle status labels */
-.project-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    margin-bottom: 15px;
-    border: 1px solid transparent;
-}
+        .project-link:hover {
+            text-decoration: underline;
+        }
 
-.project-status::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-}
 
-.status-completed {
-    color: #4ade80;
-    background: rgba(74, 222, 128, 0.10);
-    border-color: rgba(74, 222, 128, 0.25);
-}
+        /* =========================================
+           7. PROJECT LIFECYCLE STATUS LABELS
+        ========================================= */
 
-.status-progress {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.10);
-    border-color: rgba(56, 189, 248, 0.25);
-}
+        .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border: 1px solid transparent;
+        }
 
-.status-planning {
-    color: #fbbf24;
-    background: rgba(251, 191, 36, 0.10);
-    border-color: rgba(251, 191, 36, 0.25);
-}
+        .project-status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
 
+        .status-completed {
+            color: var(--success);
+            background: rgba(74, 222, 128, 0.10);
+            border-color: rgba(74, 222, 128, 0.25);
+        }
+
+        .status-progress {
+            color: var(--info);
+            background: rgba(56, 189, 248, 0.10);
+            border-color: rgba(56, 189, 248, 0.25);
+        }
+
+        .status-planning {
+            color: var(--warning);
+            background: rgba(251, 191, 36, 0.10);
+            border-color: rgba(251, 191, 36, 0.25);
+        }
+
+        .project-stage {
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+            padding-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .project-stage strong {
+            color: var(--text);
+        }
+
+        .project-stage p {
+            margin-top: 5px;
+        }
+
+
+        /* =========================================
+           8. PROJECT STATUS EXPLANATION
+        ========================================= */
+
+        .status-guide {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .status-guide-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+
+        /* =========================================
+           9. CONTACT SECTION
+        ========================================= */
 
         .contact-card {
             background: var(--surface);
@@ -239,14 +352,26 @@
             padding: 30px;
         }
 
+
+        /* =========================================
+           10. FOOTER
+        ========================================= */
+
         footer {
             padding: 25px 0;
             text-align: center;
             color: var(--muted);
             font-size: 0.85rem;
+            border-top: 1px solid var(--border);
         }
 
+
+        /* =========================================
+           11. RESPONSIVE DESIGN
+        ========================================= */
+
         @media (max-width: 700px) {
+
             nav {
                 align-items: flex-start;
                 flex-direction: column;
@@ -265,262 +390,700 @@
             .hero {
                 min-height: 480px;
             }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
         }
+
     </style>
+
 </head>
+
 
 <body>
 
-<header>
-    <nav class="container">
-        <a href="#" class="logo">RONALD<span>.</span></a>
 
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
+    <!-- =========================================
+         12. HEADER AND NAVIGATION
+    ========================================== -->
 
-<main>
+    <header>
 
-    <section class="hero container">
-        <div class="eyebrow">Software Development · Data Analytics · Systems Analysis</div>
+        <nav class="container">
 
-        <h1>
-            Building technology around
-            <span class="accent">real business problems.</span>
-        </h1>
+            <a href="#" class="logo">
+                RONALD<span>.</span>
+            </a>
 
-        <p>
-            I am Ronald Lesego Moremi, an emerging software developer and data
-            analyst interested in developing practical business systems,
-            understanding operational processes and turning data into useful
-            insights.
-        </p>
+            <ul class="nav-links">
 
-        <div class="actions">
-            <a class="button primary" href="#projects">Explore my work</a>
-            <a class="button" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">GitHub profile</a>
-        </div>
-    </section>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
 
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">About me</h2>
-            <p class="section-intro">
-                My interests sit at the intersection of software engineering,
-                data and business operations. I enjoy understanding how
-                organisations work and exploring how technology can improve
-                their processes.
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- =========================================
+             13. HERO SECTION
+        ========================================== -->
+
+        <section class="hero container">
+
+            <div class="eyebrow">
+                Software Development · Data Analytics · Systems Analysis
+            </div>
+
+            <h1>
+                Building technology around
+                <span class="accent">real business problems.</span>
+            </h1>
+
+            <p>
+                I am Ronald Lesego Moremi, an emerging software developer
+                and data analyst interested in developing practical
+                business systems, understanding operational processes
+                and turning data into useful insights.
             </p>
 
-            <div class="card">
-                <p>
-                    I have worked on desktop applications, database-driven
-                    projects, reporting and business technology initiatives.
-                    I am continuing to strengthen my engineering foundations
-                    through practical projects and professional experience.
-                </p>
-            </div>
-        </div>
-    </section>
+            <div class="actions">
 
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title">Technical capabilities</h2>
-            <p class="section-intro">
-                Technologies and areas I have worked with or am actively
-                developing.
-            </p>
+                <a class="button primary" href="#projects">
+                    Explore my projects
+                </a>
 
-            <div class="grid">
-                <div class="card">
-                    <h3>Software Development</h3>
-                    <p>Application development, programming fundamentals and database-driven systems.</p>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">C#</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>Data Analytics</h3>
-                    <p>Data preparation, reporting, querying and business intelligence.</p>
-                    <div class="tags">
-                        <span class="tag">SQL</span>
-                        <span class="tag">Power BI</span>
-                        <span class="tag">Excel</span>
-                        <span class="tag">Data Analysis</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>Databases</h3>
-                    <p>Relational database concepts and data management.</p>
-                    <div class="tags">
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">JavaDB</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>Systems Analysis</h3>
-                    <p>Understanding requirements, business processes and operational technology needs.</p>
-                    <div class="tags">
-                        <span class="tag">Requirements Analysis</span>
-                        <span class="tag">Process Analysis</span>
-                        <span class="tag">Systems Thinking</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title">Selected projects</h2>
-            <p class="section-intro">
-                A selection of academic and personal projects demonstrating
-                my development journey.
-            </p>
-
-            <div class="grid">
-                <article class="card">
-                    <h3>Employee Management System</h3>
-                    <p>
-                        A Java Swing desktop application focused on employee
-                        records, department management and payroll-related
-                        functionality.
-                    </p>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Swing</span>
-                        <span class="tag">SQL / JavaDB</span>
-                    </div>
-                    <a class="project-link" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">View GitHub profile →</a>
-                </article>
-
-                <article class="card">
-                    <h3>Civic Platform</h3>
-                    <p>
-                        A Java desktop application exploring banking,
-                        document services and job-tracking modules.
-                    </p>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Swing</span>
-                        <span class="tag">OOP</span>
-                    </div>
-                    <a class="project-link" href="https://github.com/Ronald-Moremi/NetBeansProjects-CivicPlatform" target="_blank" rel="noopener noreferrer">View repository →</a>
-                </article>
-
-                
-<article class="card">
-    <span class="project-status status-progress">
-        In Progress
-    </span>
-
-    <h3>AutoGuard Sentinel</h3>
-
-    <p>
-        An intelligent transportation and fleet-management
-        ecosystem exploring vehicle intelligence, driver
-        intelligence, fleet operations, passenger intelligence,
-        incident response and passenger wellbeing.
-    </p>
-
-    <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">React</span>
-        <span class="tag">TypeScript</span>
-        <span class="tag">Systems Engineering</span>
-    </div>
-
-    <p class="project-link">
-        Current milestone: Product requirements and
-        backend foundation.
-    </p>
-
-    <a class="project-link"
-       href="https://github.com/Ronald-Moremi/autoguard-sentinel"
-       target="_blank"
-       rel="noopener noreferrer">
-        View repository →
-    </a>
-</article>
+                <a class="button"
+                   href="https://github.com/Ronald-Moremi"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub profile
+                </a>
 
             </div>
-        </div>
-    </section>
 
-    <section id="experience">
-        <div class="container">
-            <h2 class="section-title">Experience & education</h2>
+        </section>
 
-            <div class="grid">
-                <div class="card">
-                    <h3>Professional Experience</h3>
-                    <p><strong>Khabokedi Waste Management</strong></p>
-                    <p>IT experience involving business systems, operational processes, stakeholder requirements and technology initiatives.</p>
-                </div>
 
-                <div class="card">
-                    <h3>Education</h3>
-                    <p><strong>Belgium Campus iTversity</strong></p>
-                    <p>Diploma in Information Technology — Software Development and Data Analysis. Academic modules completed; awaiting graduation.</p>
-                    <br>
-                    <p><strong>FNB App Academy — 2024</strong></p>
-                    <p>Full-stack development certificate.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- =========================================
+             14. ABOUT SECTION
+        ========================================== -->
 
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Let's connect</h2>
-            <div class="contact-card">
-                <p>
-                    I welcome opportunities, professional conversations,
-                    collaboration and feedback on my work.
+        <section id="about">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    About me
+                </h2>
+
+                <p class="section-intro">
+                    My interests sit at the intersection of software
+                    engineering, data and business operations. I enjoy
+                    understanding how organisations work and exploring
+                    how technology can improve their processes.
                 </p>
 
-                <div class="actions">
-                    <a class="button primary" href="https://github.com/Ronald-Moremi" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a class="button" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                     <a class="button"  href="mailto:lesegoronald492@gmail.com">Email Me</a>
-                     <a class="button"   href="tel:+27656739077">Call Me: 0656739077</a>
-     
-       
-    
-                    
-            
-       
-    
+                <div class="card">
+
+                    <p>
+                        I have worked on desktop applications,
+                        database-driven projects, reporting and business
+                        technology initiatives. I am continuing to
+                        strengthen my engineering foundations through
+                        practical projects and professional experience.
+                    </p>
 
                 </div>
+
             </div>
+
+        </section>
+
+
+        <!-- =========================================
+             15. TECHNICAL SKILLS
+        ========================================== -->
+
+        <section id="skills">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Technical capabilities
+                </h2>
+
+                <p class="section-intro">
+                    Technologies and areas I have worked with or am
+                    actively developing.
+                </p>
+
+
+                <div class="grid">
+
+
+                    <div class="card">
+
+                        <h3>Software Development</h3>
+
+                        <p>
+                            Application development, programming
+                            fundamentals and database-driven systems.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Java</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <h3>Data Analytics</h3>
+
+                        <p>
+                            Data preparation, reporting, querying
+                            and business intelligence.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">SQL</span>
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Excel</span>
+                            <span class="tag">Data Analysis</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <h3>Databases</h3>
+
+                        <p>
+                            Relational database concepts and
+                            data management.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">JavaDB</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <h3>Systems Analysis</h3>
+
+                        <p>
+                            Understanding requirements, business
+                            processes and operational technology needs.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Requirements Analysis</span>
+                            <span class="tag">Process Analysis</span>
+                            <span class="tag">Systems Thinking</span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             16. PROJECT PORTFOLIO
+        ========================================== -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    My projects
+                </h2>
+
+                <p class="section-intro">
+                    A collection of completed work, active development
+                    projects and concepts currently being explored.
+                    Each project is presented according to its actual
+                    development stage.
+                </p>
+
+
+                <!-- PROJECT STATUS GUIDE -->
+
+                <div class="status-guide">
+
+                    <div class="status-guide-item">
+                        <span class="project-status status-completed">
+                            Completed
+                        </span>
+                    </div>
+
+                    <div class="status-guide-item">
+                        <span class="project-status status-progress">
+                            In Progress
+                        </span>
+                    </div>
+
+                    <div class="status-guide-item">
+                        <span class="project-status status-planning">
+                            Concept / Planning
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="grid">
+
+
+                    <!-- PROJECT 1: EMPLOYEE MANAGEMENT SYSTEM -->
+
+                    <article class="card">
+
+                        <span class="project-status status-completed">
+                            Completed
+                        </span>
+
+                        <h3>
+                            Employee Management System
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Java Desktop Application
+                        </p>
+
+                        <p>
+                            A Java Swing desktop application focused
+                            on employee records, department management,
+                            payroll processing and payslip generation.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Java</span>
+                            <span class="tag">Swing</span>
+                            <span class="tag">SQL / JavaDB</span>
+
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Ronald-Moremi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View GitHub profile →
+                        </a>
+
+                    </article>
+
+
+                    <!-- PROJECT 2: CIVIC PLATFORM -->
+
+                    <article class="card">
+
+                        <span class="project-status status-completed">
+                            Academic Project
+                        </span>
+
+                        <h3>
+                            Civic Platform
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Java Desktop Application
+                        </p>
+
+                        <p>
+                            A Java desktop application exploring
+                            banking, document services and
+                            job-tracking modules.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Java</span>
+                            <span class="tag">Swing</span>
+                            <span class="tag">OOP</span>
+
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Ronald-Moremi/NetBeansProjects-CivicPlatform"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View repository →
+                        </a>
+
+                    </article>
+
+
+                    <!-- PROJECT 3: INVOICE MANAGEMENT SYSTEM -->
+
+                    <article class="card">
+
+                        <span class="project-status status-progress">
+                            In Progress
+                        </span>
+
+                        <h3>
+                            Invoice Management System
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Business Management Software
+                        </p>
+
+                        <p>
+                            A business-focused system designed to manage
+                            invoices across company divisions, apply
+                            sequential markups and support asset
+                            valuations with supporting information.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Python</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">Database Design</span>
+                            <span class="tag">Systems Analysis</span>
+
+                        </div>
+
+                        <div class="project-stage">
+
+                            <strong>Current milestone:</strong>
+
+                            <p>
+                                Requirements specification, data modelling
+                                and database design.
+                            </p>
+
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Ronald-Moremi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Explore GitHub profile →
+                        </a>
+
+                    </article>
+
+
+                    <!-- PROJECT 4: AUTOGUARD SENTINEL -->
+
+                    <article class="card">
+
+                        <span class="project-status status-progress">
+                            In Progress
+                        </span>
+
+                        <h3>
+                            AutoGuard Sentinel
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Intelligent Transportation and Fleet Ecosystem
+                        </p>
+
+                        <p>
+                            An intelligent transportation and fleet
+                            management ecosystem designed to bring
+                            together vehicle intelligence, driver
+                            intelligence, fleet operations, passenger
+                            intelligence, incident response and
+                            passenger wellbeing.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Python</span>
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+
+                        </div>
+
+                        <div class="project-stage">
+
+                            <strong>Current milestone:</strong>
+
+                            <p>
+                                Product requirements, architecture
+                                planning and initial backend foundation.
+                            </p>
+
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Ronald-Moremi/autoguard-sentinel"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View project repository →
+                        </a>
+
+                    </article>
+
+
+                    <!-- PROJECT 5: SMART WASTE CONCEPT -->
+
+                    <article class="card">
+
+                        <span class="project-status status-planning">
+                            Concept / Planning
+                        </span>
+
+                        <h3>
+                            Smart Waste Management Concept
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Operational Intelligence and Waste Management
+                        </p>
+
+                        <p>
+                            A proposed digital platform exploring how
+                            technology, operational data and intelligent
+                            workflows could improve waste collection,
+                            fleet coordination, service tracking and
+                            operational reporting.
+                        </p>
+
+                        <div class="tags">
+
+                            <span class="tag">Systems Analysis</span>
+                            <span class="tag">Process Modelling</span>
+                            <span class="tag">Data Analytics</span>
+                            <span class="tag">Waste Operations</span>
+
+                        </div>
+
+                        <div class="project-stage">
+
+                            <strong>Current milestone:</strong>
+
+                            <p>
+                                Concept development, opportunity analysis
+                                and requirements exploration.
+                            </p>
+
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Ronald-Moremi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Explore GitHub profile →
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             17. EXPERIENCE AND EDUCATION
+        ========================================== -->
+
+        <section id="experience">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Experience & education
+                </h2>
+
+                <p class="section-intro">
+                    My professional experience and academic foundation
+                    in information technology.
+                </p>
+
+
+                <div class="grid">
+
+
+                    <div class="card">
+
+                        <h3>Professional Experience</h3>
+
+                        <p>
+                            <strong>Khabokedi Waste Management</strong>
+                        </p>
+
+                        <p>
+                            IT Intern | June 2026 – Present
+                        </p>
+
+                        <p>
+                            Experience involving business systems,
+                            operational processes, stakeholder
+                            requirements, reporting, systems
+                            development and technology initiatives.
+                        </p>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <h3>Education</h3>
+
+                        <p>
+                            <strong>Belgium Campus iTversity</strong>
+                        </p>
+
+                        <p>
+                            Diploma in Information Technology —
+                            Software Development and Data Analysis.
+                        </p>
+
+                        <p>
+                            Academic modules completed;
+                            awaiting graduation.
+                        </p>
+
+                        <br>
+
+                        <p>
+                            <strong>FNB App Academy — 2024</strong>
+                        </p>
+
+                        <p>
+                            Full-stack development certificate.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             18. CONTACT SECTION
+        ========================================== -->
+
+        <section id="contact">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Let's connect
+                </h2>
+
+                <p class="section-intro">
+                    I welcome professional opportunities,
+                    collaboration and constructive feedback.
+                </p>
+
+                <div class="contact-card">
+
+                    <p>
+                        Interested in working together or discussing
+                        technology, software development and data?
+                        Feel free to get in touch.
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="button primary"
+                           href="https://github.com/Ronald-Moremi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub
+                        </a>
+
+                        <a class="button"
+                           href="https://www.linkedin.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn
+                        </a>
+
+                        <a class="button"
+                           href="mailto:lesegoronald492@gmail.com">
+                            Email Me
+                        </a>
+
+                        <a class="button"
+                           href="tel:+27656739077">
+                            Call Me
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================
+         19. FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            © 2026 Ronald Lesego Moremi.
+            Built with HTML and CSS.
+
         </div>
-    </section>
 
-</main>
+    </footer>
 
-<footer>
-    <div class="container">
-        © 2026 Ronald Lesego Moremi. Built with HTML, CSS and JavaScript.
-    </div>
-</footer>
 
 </body>
+
 </html>
